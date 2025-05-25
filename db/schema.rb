@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_05_25_170317) do
+ActiveRecord::Schema[8.0].define(version: 2025_05_25_170616) do
   create_table "patients", force: :cascade do |t|
     t.date "date_of_birth"
     t.string "gender"
@@ -38,6 +38,8 @@ ActiveRecord::Schema[8.0].define(version: 2025_05_25_170317) do
     t.string "password_digest", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "first_name"
+    t.string "last_name"
     t.index ["email_address"], name: "index_users_on_email_address", unique: true
   end
 
