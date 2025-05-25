@@ -10,7 +10,16 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_05_25_183126) do
+ActiveRecord::Schema[8.0].define(version: 2025_05_25_184910) do
+  create_table "adverse_interactions", force: :cascade do |t|
+    t.integer "medication_id", null: false
+    t.integer "adverse_medication_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["adverse_medication_id"], name: "index_adverse_interactions_on_adverse_medication_id"
+    t.index ["medication_id"], name: "index_adverse_interactions_on_medication_id"
+  end
+
   create_table "medications", force: :cascade do |t|
     t.string "name"
     t.string "dosage"
@@ -71,6 +80,8 @@ ActiveRecord::Schema[8.0].define(version: 2025_05_25_183126) do
     t.index ["email_address"], name: "index_users_on_email_address", unique: true
   end
 
+  add_foreign_key "adverse_interactions", "medications"
+  add_foreign_key "adverse_interactions", "medications", column: "adverse_medication_id"
   add_foreign_key "patient_medications", "medications"
   add_foreign_key "patient_medications", "patients"
   add_foreign_key "patients", "practitioners"
