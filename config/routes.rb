@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+  resources :practitioners
   resources :patients
   resource :session
   resources :passwords, param: :token
