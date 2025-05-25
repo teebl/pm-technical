@@ -7,3 +7,10 @@
 #   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
+
+
+patient_user = User.create!(
+  email_address: "jd@example.com",
+  password: "password123",
+  role: :patient,
+)
