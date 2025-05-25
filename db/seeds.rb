@@ -12,5 +12,4 @@
 patient_user = User.create!(
   email_address: "jd@example.com",
   password: "password123",
-  role: :patient,
 )
