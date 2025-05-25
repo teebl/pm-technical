@@ -17,6 +17,12 @@ practitioner = Practitioner.create(
   license_number: "MD123456",
 )
 
+# Create sample medications
+medications = Medication.create([
+  { name: 'Ibuprofen', dosage: '200mg', frequency: 'Every 6 hours as needed' },
+  { name: 'Amoxicillin', dosage: '500mg', frequency: 'Three times daily' }
+])
+
 # Create patient user
 patient_user = User.create(
   email_address: "jd@example.com",
@@ -34,5 +40,6 @@ Patient.create(
   phone: '555-987-6543',
   address: '456 Oak Ave, Somewhere, CA',
   insurance_provider: 'Aetna',
-  policy_number: 'AE87654321'
+  policy_number: 'AE87654321',
+  medications: [ medications[0] ]
 )
