@@ -13,3 +13,13 @@ patient_user = User.create!(
   email_address: "jd@example.com",
   password: "password123",
 )
+
+Patient.create!(
+  date_of_birth: Date.new(1990, 8, 22),
+  gender: 'Male',
+  phone: '555-987-6543',
+  address: '456 Oak Ave, Somewhere, CA',
+  insurance_provider: 'Aetna',
+  policy_number: 'AE87654321',
+  user: patient_user
+)
