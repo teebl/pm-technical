@@ -38,4 +38,21 @@
     <strong>User:</strong>
     <%= patient.user_id %>
   </p>
+
+  <% if patient.practitioner %>
+    <p>
+      <strong>Practitioner:</strong>
+      <%# this line motivated me to enforce strict load and preload. %>
+      <%= patient.practitioner.full_name %> (<%= patient.practitioner.specialty %>)
+    </p>
+  <% end %>
+
+  <% if patient.medications.any? %>
+    <p><strong>Medications:</strong></p>
+    <ul>
+      <% patient.medications.each do |med| %>
+        <li><%= med.name %> - <%= med.dosage %> (<%= med.frequency %>)</li>
+      <% end %>
+    </ul>
+  <% end %>
 </div>

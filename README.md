@@ -67,6 +67,9 @@ If you'd like to discuss more about caching, maybe we introduce some performance
 
 For instance, what if the internal report where much more computationally intensive? How would we prevent that from eating up our server resources?
 
+#### Performance discussion points
+- [ ] Enable strict load to prevent n+1 queries
+
 ### Security or Privacy considerations
 
 I think this one has the most compelling story of the lot. Even with the limited features expected in this demo, HIPAA and PIPEDA expecations aren't diminished.
