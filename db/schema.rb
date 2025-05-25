@@ -10,7 +10,24 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_05_25_181454) do
+ActiveRecord::Schema[8.0].define(version: 2025_05_25_183126) do
+  create_table "medications", force: :cascade do |t|
+    t.string "name"
+    t.string "dosage"
+    t.string "frequency"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "patient_medications", force: :cascade do |t|
+    t.integer "patient_id", null: false
+    t.integer "medication_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["medication_id"], name: "index_patient_medications_on_medication_id"
+    t.index ["patient_id"], name: "index_patient_medications_on_patient_id"
+  end
+
   create_table "patients", force: :cascade do |t|
     t.date "date_of_birth"
     t.string "gender"
@@ -54,6 +71,8 @@ ActiveRecord::Schema[8.0].define(version: 2025_05_25_181454) do
     t.index ["email_address"], name: "index_users_on_email_address", unique: true
   end
 
+  add_foreign_key "patient_medications", "medications"
+  add_foreign_key "patient_medications", "patients"
   add_foreign_key "patients", "practitioners"
   add_foreign_key "patients", "users"
   add_foreign_key "practitioners", "users"
