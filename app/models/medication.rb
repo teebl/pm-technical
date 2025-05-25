@@ -8,6 +8,8 @@ class Medication < ApplicationRecord
 
   private
 
+  # I'm thinking here, would this be better suited to live in the AdverseInteraction model?
+  # Would be worth investigation outside a demonstration
   def create_reverse_interaction
     adverse_interactions.each do |interaction|
       unless AdverseInteraction.exists?(medication_id: interaction.adverse_medication_id,

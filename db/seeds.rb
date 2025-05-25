@@ -20,8 +20,14 @@ practitioner = Practitioner.create(
 # Create sample medications
 medications = Medication.create([
   { name: 'Ibuprofen', dosage: '200mg', frequency: 'Every 6 hours as needed' },
-  { name: 'Amoxicillin', dosage: '500mg', frequency: 'Three times daily' }
+  { name: 'Amoxicillin', dosage: '500mg', frequency: 'Three times daily' },
+  { name: 'Warfarin', dosage: '5mg', frequency: 'Once daily' },
+  { name: 'Aspirin', dosage: '81mg', frequency: 'Once daily' }
 ])
+
+medications[0].adverse_interactions.create(adverse_medication: medications[1]) # Ibuprofen <> Amoxicillin
+medications[2].adverse_interactions.create(adverse_medication: medications[3]) # Warfarin <> Aspirin
+medications[0].adverse_interactions.create(adverse_medication: medications[2]) # Ibuprofen <> Warfarin
 
 # Create patient user
 patient_user = User.create(
