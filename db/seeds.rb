@@ -25,10 +25,6 @@ medications = Medication.create([
   { name: 'Aspirin', dosage: '81mg', frequency: 'Once daily' }
 ])
 
-medications[0].adverse_interactions.create(adverse_medication: medications[1]) # Ibuprofen <> Amoxicillin
-medications[2].adverse_interactions.create(adverse_medication: medications[3]) # Warfarin <> Aspirin
-medications[0].adverse_interactions.create(adverse_medication: medications[2]) # Ibuprofen <> Warfarin
-
 # Create patient user
 patient_user = User.create(
   email_address: "jd@example.com",
