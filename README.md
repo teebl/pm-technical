@@ -99,11 +99,12 @@ Anyways, that's all discussion for another README. What's next?
 The data structure deserves its own story, too. Having users with multiple roles, as well as sensitive data, inspires all sorts of thoughts.
 
 
-#### Medications and Inverse interactions
+#### Medications and Adverse interactions
 
 The Medication model I've written is more of a tool for the demonstration than it is any sensible approach to managing medications on an application. With my setup, it would responsibility of the app owner to keep adverse drug interactions for a medication up-to-date. That would be an absurd thing to do for any organization that isn't trying to sell that exact solution.
 
-If this were a professional project, I'd be paying whatever it costs to use a third-party service to handle these things. In the context of targeted virtual care, however, I can see the medications that are actively prescribed having their own model, but they would be more of a 'product' model that happens to be for a medication. 
+If this were a professional project, I'd be paying whatever it costs to use a third-party service to handle these things. In the context of targeted virtual care, however, I can see the medications that are actively prescribed having their own model, but they would be more of a 'product' model that happens to be for a medication.
+
 
 ### Tech design approach to change
 
