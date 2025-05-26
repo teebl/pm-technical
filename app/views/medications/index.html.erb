@@ -1,0 +1,22 @@
+<h1>Medications</h1>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Dosage</th>
+      <th>Frequency</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @medications.each do |medication| %>
+      <tr>
+        <td><%= medication.name %></td>
+        <td><%= medication.dosage %></td>
+        <td><%= medication.frequency %></td>
+        <td><%= link_to 'View', medication_path(medication) %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
