@@ -26,4 +26,29 @@
       <% end %>
     </div>
   </div>
-</div>
+
+  <div class="box mt-6">
+    <h2 class="subtitle is-4 mb-4">Medication Statistics</h2>
+
+    <div class="mb-4">
+      <p>Patients with potential adverse interactions: <strong><%= @medication_stats[:patients_with_risks] %></strong></p>
+    </div>
+
+    <div class="content">
+      <h3 class="subtitle is-5 mb-3">Top Prescribed Medications</h3>
+      <% @medication_stats[:top_medications].each do |name, count| %>
+        <div class="mb-4">
+          <div class="is-flex is-justify-content-space-between mb-1">
+            <span class="has-text-weight-semibold"><%= name %></span>
+            <span class="has-text-grey"><%= count %></span>
+          </div>
+          <progress 
+            class="progress is-info" 
+            value="<%= count %>" 
+            max="<%= @medication_stats[:top_medications].values.max %>">
+            <%= ((count.to_f / @medication_stats[:top_medications].values.max) * 100).round(1) %>%
+          </progress>
+        </div>
+      <% end %>
+    </div>
+  </div>

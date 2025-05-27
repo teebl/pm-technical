@@ -10,9 +10,39 @@ class InsightsController < ApplicationController
       distribution: age_distribution(ages),
       count: ages.size
     }
+
+    # Medication statistics
+    @medication_stats = {
+      top_medications: top_medications,
+      patients_with_risks: patients_with_potential_risks
+    }
   end
 
   private
+
+  def top_medications
+    PatientMedication.joins(:medication)
+      .group(:medication_id)
+      .order("count_all DESC")
+      .limit(5)
+      .count
+      .transform_keys { |id| Medication.find(id).name }
+  end
+
+  def patients_with_potential_risks
+    patients = policy_scope(Patient).includes(patient_medications: :medication)
+    at_risk_patients = patients.select do |patient|
+      medications = patient.medications
+      medications.any? do |med1|
+        medications.any? do |med2|
+          next if med1 == med2
+          AdverseInteraction.exists?(medication1: med1, medication2: med2) ||
+            AdverseInteraction.exists?(medication1: med2, medication2: med1)
+        end
+      end
+    end
+    at_risk_patients.size
+  end
 
   def age_from_dob(dob)
     now = Time.now.utc.to_date
