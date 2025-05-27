@@ -7,15 +7,15 @@ class PatientPolicy
   end
 
   def index?
-    user.practitioner?
+    user.practitioner? || user.admin?
   end
 
   def show?
-    user.practitioner? || user == patient.user
+    user.practitioner? || user == patient.user || user.admin?
   end
 
   def create?
-    user.practitioner?
+    user.admin? || user.practitioner?
   end
 
   def new?
@@ -23,7 +23,7 @@ class PatientPolicy
   end
 
   def update?
-    user.practitioner? || user == patient.user
+    user.admin? || user.practitioner? || user == patient.user
   end
 
   def edit?
@@ -31,7 +31,7 @@ class PatientPolicy
   end
 
   def destroy?
-    user.practitioner?
+    user.admin? || user.practitioner?
   end
 
   class Scope
@@ -43,7 +43,7 @@ class PatientPolicy
     end
 
     def resolve
-      if user.practitioner?
+      if user.practitioner? || user.admin?
         scope.all
       else
         scope.where(user_id: user.id)

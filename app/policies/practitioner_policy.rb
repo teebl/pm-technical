@@ -7,15 +7,15 @@ class PractitionerPolicy
   end
 
   def index?
-    user.practitioner?
+    user.admin? || user.practitioner?
   end
 
   def show?
-    user.practitioner?
+    user.admin? || user.practitioner?
   end
 
   def create?
-    user.practitioner?
+    user.admin? || user.practitioner?
   end
 
   def new?
@@ -23,7 +23,7 @@ class PractitionerPolicy
   end
 
   def update?
-    user.practitioner?
+    user.admin? || user.practitioner?
   end
 
   def edit?
@@ -31,7 +31,7 @@ class PractitionerPolicy
   end
 
   def destroy?
-    user.practitioner?
+    user.admin? || user.practitioner?
   end
 
   class Scope
@@ -43,7 +43,7 @@ class PractitionerPolicy
     end
 
     def resolve
-      if user.practitioner?
+      if user.admin? || user.practitioner?
         scope.all
       else
         scope.none
