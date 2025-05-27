@@ -5,7 +5,7 @@
 # Create admin user
 admin_user = User.create(
   email_address: "admin@example.com",
-  password: "admin123",
+  password: "purposemed",
   first_name: "Admin",
   last_name: "User",
   role: :admin
@@ -13,8 +13,8 @@ admin_user = User.create(
 
 # Create practitioner user
 practitioner_user = User.create(
-  email_address: "jsh@example.com",
-  password: "password123",
+  email_address: "prac@example.com",
+  password: "purposemed",
   first_name: "Jane",
   last_name: "Smith",
   role: :practitioner
@@ -37,8 +37,8 @@ medications = Medication.create([
 
 # Create patient user
 patient_user = User.create(
-  email_address: "jd@example.com",
-  password: "password123",
+  email_address: "patient@example.com",
+  password: "purposemed",
   first_name: "John",
   last_name: "Doe",
   role: :patient
