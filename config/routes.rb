@@ -1,7 +1,7 @@
 Rails.application.routes.draw do
   resources :practitioners
   resources :patients
-  resource :session
+  resource :session, only: [ :new, :create, :destroy ]
   resources :passwords, param: :token
   resources :medications, only: [ :index, :show ]
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html

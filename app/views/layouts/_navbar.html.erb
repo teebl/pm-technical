@@ -30,9 +30,7 @@
     <div class="navbar-end">
       <div class="navbar-item">
         <div class="buttons">
-          <a class="button is-light">
-            Log in
-          </a>
+          <%= button_to "Log out", session_path, method: :delete, class: "button is-light" if authenticated? %>
         </div>
       </div>
     </div>
