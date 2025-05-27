@@ -1,12 +1,34 @@
 # PurposeMed Technical Project
 
-# Checklist
+## Setup
+
+### Prerequisites
+- Ruby 3.2.2 (check with `ruby -v`)
+- Bundler (install with `gem install bundler`)
+- Docker (optional, for containerized setup)
+- PostgreSQL (if not using Docker)
+
+### Installation
+1. Install dependencies:
+   ```bash
+   bundle install
+   ```
+2. Setup database:
+   ```bash
+   rake db:create db:migrate
+   ```
+3. Start the server:
+   ```bash
+   bin/dev
+   ```
+
+The server will be available at http://localhost:3000
 
 ## Core Requirements
 - [x] Patient can...
   - [x] View their record
   - [x] Update DoB
-  - [ ] Update Medications
+  - [x] Update Medications
 - [x] Practitioner can...
   - [x] View patients
   - [x] Pull report on patients
