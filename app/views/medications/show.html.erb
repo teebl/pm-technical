@@ -2,4 +2,18 @@
   <h1><%= @medication.name %></h1>
   <p><strong>Dosage:</strong> <%= @medication.dosage %></p>
   <p><strong>Frequency:</strong> <%= @medication.frequency %></p>
+
+  <% if @medication.adverse_interactions.any? %>
+    <h2>Adverse Interactions</h2>
+    <ul>
+      <% @medication.adverse_interactions.each do |interaction| %>
+        <li>
+          <strong><%= interaction.adverse_medication_for(@medication).name %></strong>:
+          <%= interaction.description %> (Severity: <%= interaction.severity %>)
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p>No known adverse interactions.</p>
+  <% end %>
 </div>

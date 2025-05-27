@@ -45,3 +45,19 @@ Patient.create(
   policy_number: 'AE87654321',
   medications: [ medications[0] ]
 )
+
+# Create sample adverse interactions
+AdverseInteraction.create([
+  {
+    medication1: medications[2], # Warfarin
+    medication2: medications[3], # Aspirin
+    description: "Increased risk of bleeding",
+    severity: "moderate"
+  },
+  {
+    medication1: medications[0], # Ibuprofen
+    medication2: medications[2], # Warfarin
+    description: "Increased risk of bleeding and reduced Warfarin effectiveness",
+    severity: "severe"
+  }
+])
