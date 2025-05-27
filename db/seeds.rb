@@ -1,3 +1,5 @@
+require 'ffaker'
+
 # This file should ensure the existence of records required to run the application in every environment (production,
 # development, test). The code here should be idempotent so that it can be executed at any point in every environment.
 # The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
@@ -72,3 +74,32 @@ AdverseInteraction.create([
     severity: "severe"
   }
 ])
+
+# Create mock patients in a transaction
+
+ActiveRecord::Base.transaction do
+  50.times do
+  first_name = FFaker::Name.first_name
+  last_name = FFaker::Name.last_name
+
+  user = User.create(
+    email_address: FFaker::Internet.email("#{first_name}.#{last_name}"),
+    password: "password123",
+    first_name: first_name,
+    last_name: last_name,
+    role: :patient
+  )
+
+  Patient.create(
+    user: user,
+    practitioner: practitioner,
+    date_of_birth: FFaker::Time.between(100.years.ago, 18.years.ago),
+    gender: FFaker::Gender.random,
+    phone: FFaker::PhoneNumber.short_phone_number,
+    address: FFaker::Address.street_address,
+    insurance_provider: [ "Aetna", "Blue Cross", "United Healthcare", "Cigna", "Medicare" ].sample,
+    policy_number: FFaker::Identification.ssn,
+    medications: medications.sample(rand(1..3))
+  )
+  end
+end
