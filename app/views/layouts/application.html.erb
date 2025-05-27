@@ -22,10 +22,12 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body>
+  <body class="has-navbar-fixed-top">
     <%= render 'layouts/navbar' %>
-    <div class="container">
-      <%= yield %>
-    </div>
+    <section class="section">
+      <div class="container">
+        <%= yield %>
+      </div>
+    </section>
   </body>
 </html>

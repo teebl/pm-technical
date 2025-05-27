@@ -1,5 +1,5 @@
 <% if authenticated? %>
-  <nav class="navbar is-primary" role="navigation" aria-label="main navigation">
+  <nav class="navbar is-primary is-fixed-top" role="navigation" aria-label="main navigation">
     <div class="navbar-brand">
       <%= link_to "#{current_user.full_name} (#{current_user.role})", root_path, class: "navbar-item" %>
 
