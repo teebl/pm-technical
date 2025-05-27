@@ -1,7 +1,7 @@
-<%= form_with(model: patient) do |form| %>
+<%= form_with(model: patient, html: { class: "box" }) do |form| %>
   <% if patient.errors.any? %>
-    <div style="color: red">
-      <h2><%= pluralize(patient.errors.count, "error") %> prohibited this patient from being saved:</h2>
+    <div class="notification is-danger">
+      <h2 class="subtitle"><%= pluralize(patient.errors.count, "error") %> prohibited this patient from being saved:</h2>
 
       <ul>
         <% patient.errors.each do |error| %>
@@ -11,42 +11,47 @@
     </div>
   <% end %>
 
-  <div>
-    <%= form.label :date_of_birth, style: "display: block" %>
-    <%= form.date_field :date_of_birth %>
+  <div class="field">
+    <%= form.label :phone, class: "label" %>
+    <div class="control">
+      <%= form.text_field :phone, class: "input" %>
+    </div>
   </div>
 
-  <div>
-    <%= form.label :gender, style: "display: block" %>
-    <%= form.text_field :gender %>
+  <div class="field">
+    <%= form.label :address, class: "label" %>
+    <div class="control">
+      <%= form.text_area :address, class: "textarea" %>
+    </div>
   </div>
 
-  <div>
-    <%= form.label :phone, style: "display: block" %>
-    <%= form.text_field :phone %>
+  <div class="field">
+    <%= form.label :insurance_provider, class: "label" %>
+    <div class="control">
+      <%= form.text_field :insurance_provider, class: "input" %>
+    </div>
   </div>
 
-  <div>
-    <%= form.label :address, style: "display: block" %>
-    <%= form.textarea :address %>
+  <div class="field">
+    <%= form.label :policy_number, class: "label" %>
+    <div class="control">
+      <%= form.text_field :policy_number, class: "input" %>
+    </div>
   </div>
 
-  <div>
-    <%= form.label :insurance_provider, style: "display: block" %>
-    <%= form.text_field :insurance_provider %>
+  <div class="content">
+    <%= form.label :medication_ids, "Medications", class: "label" %>
+    <%= form.collection_check_boxes :medication_ids, 
+        Medication.all, 
+        :id, 
+        :name, 
+        { include_blank: true },
+        { multiple: true } %>
   </div>
 
-  <div>
-    <%= form.label :policy_number, style: "display: block" %>
-    <%= form.text_field :policy_number %>
-  </div>
-
-  <div>
-    <%= form.label :user_id, style: "display: block" %>
-    <%= form.text_field :user_id %>
-  </div>
-
-  <div>
-    <%= form.submit %>
+  <div class="field">
+    <div class="control">
+      <%= form.submit class: "button is-primary" %>
+    </div>
   </div>
 <% end %>

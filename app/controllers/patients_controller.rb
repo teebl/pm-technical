@@ -71,6 +71,6 @@ class PatientsController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def patient_params
-      params.require(:patient).permit(:date_of_birth, :gender, :phone, :address, :insurance_provider, :policy_number, :user_id)
+      params.require(:patient).permit(:date_of_birth, :gender, :phone, :address, :insurance_provider, :policy_number, :user_id, medication_ids: [])
     end
 end
