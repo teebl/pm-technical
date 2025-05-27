@@ -1,5 +1,6 @@
 Rails.application.routes.draw do
   resources :practitioners
+  resources :insights, only: [ :index ]
   resources :patients
   resource :session, only: [ :new, :create, :destroy ]
   resources :passwords, param: :token

@@ -18,6 +18,7 @@
         <% end %>
         <% if policy(:practitioner).index? %>
           <%= link_to "Practitioners", practitioners_path, class: "navbar-item" %>
+          <%= link_to "Insights", insights_path, class: "navbar-item" %>
         <% end %>
         <% if policy(:medication).index? %>
           <%= link_to "Medications", medications_path, class: "navbar-item" %>
