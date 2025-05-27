@@ -1,19 +1,59 @@
-<div class="medication-details">
-  <h1><%= @medication.name %></h1>
-  <p><strong>Dosage:</strong> <%= @medication.dosage %></p>
-  <p><strong>Frequency:</strong> <%= @medication.frequency %></p>
+<section class="section">
+  <div class="card">
+    <div class="card-content">
+      <h1 class="title"><%= @medication.name %></h1>
 
-  <% if @medication.adverse_interactions.any? %>
-    <h2>Adverse Interactions</h2>
-    <ul>
-      <% @medication.adverse_interactions.each do |interaction| %>
-        <li>
-          <strong><%= interaction.adverse_medication_for(@medication).name %></strong>:
-          <%= interaction.description %> (Severity: <%= interaction.severity %>)
-        </li>
-      <% end %>
-    </ul>
-  <% else %>
-    <p>No known adverse interactions.</p>
-  <% end %>
-</div>
+      <div class="content">
+        <div class="field is-horizontal">
+          <div class="field-label is-normal">
+            <label class="label">Dosage</label>
+          </div>
+          <div class="field-body">
+            <div class="field">
+              <div class="control">
+                <%= @medication.dosage %>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="field is-horizontal">
+          <div class="field-label is-normal">
+            <label class="label">Frequency</label>
+          </div>
+          <div class="field-body">
+            <div class="field">
+              <div class="control">
+                <%= @medication.frequency %>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <% if @medication.adverse_interactions.any? %>
+      <div class="card-content">
+        <h2 class="subtitle">Adverse Interactions</h2>
+        <div class="content">
+          <div class="box">
+            <ul>
+              <% @medication.adverse_interactions.each do |interaction| %>
+                <li class="mb-2">
+                  <strong><%= interaction.adverse_medication_for(@medication).name %></strong>:
+                  <%= interaction.description %> (Severity: <%= interaction.severity %>)
+                </li>
+              <% end %>
+            </ul>
+          </div>
+        </div>
+      </div>
+    <% else %>
+      <div class="card-content">
+        <div class="notification is-light">
+          No known adverse interactions.
+        </div>
+      </div>
+    <% end %>
+  </div>
+</section>
