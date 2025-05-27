@@ -2,12 +2,22 @@
 # development, test). The code here should be idempotent so that it can be executed at any point in every environment.
 # The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
 
+# Create admin user
+admin_user = User.create(
+  email_address: "admin@example.com",
+  password: "admin123",
+  first_name: "Admin",
+  last_name: "User",
+  role: :admin
+)
+
 # Create practitioner user
 practitioner_user = User.create(
   email_address: "jsh@example.com",
   password: "password123",
   first_name: "Jane",
-  last_name: "Smith"
+  last_name: "Smith",
+  role: :practitioner
 )
 
 # Create practitioner
@@ -30,7 +40,8 @@ patient_user = User.create(
   email_address: "jd@example.com",
   password: "password123",
   first_name: "John",
-  last_name: "Doe"
+  last_name: "Doe",
+  role: :patient
 )
 
 # Create patient associated with practitioner

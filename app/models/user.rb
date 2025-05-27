@@ -3,6 +3,8 @@ class User < ApplicationRecord
   has_many :sessions, dependent: :destroy
   has_many :patients, dependent: :destroy
 
+  enum :role, { patient: 0, practitioner: 1, admin: 2 }, default: :patient, validate: true
+
   normalizes :email_address, with: ->(e) { e.strip.downcase }
 
   validates :first_name, presence: true
