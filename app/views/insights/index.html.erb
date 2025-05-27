@@ -1,8 +1,29 @@
-<div class="container mx-auto px-4 py-8">
-  <h1 class="text-3xl font-bold mb-6">Patient Insights</h1>
+<div class="container">
+  <h1 class="title is-3 mb-6">Patient Insights</h1>
 
-  <div class="bg-white rounded-lg shadow p-6">
-    <p class="text-gray-600">This page will display aggregated patient data and insights.</p>
-    <p class="text-gray-600 mt-4">Coming soon - analytics dashboard with patient statistics and trends.</p>
+  <div class="box">
+    <h2 class="subtitle is-4 mb-4">Age Distribution</h2>
+
+    <div class="mb-4">
+      <p>Average Age: <strong><%= @age_stats[:average] %></strong></p>
+      <p>Total Patients: <strong><%= @age_stats[:count] %></strong></p>
+    </div>
+
+    <div class="content">
+      <% @age_stats[:distribution].sort.each do |range, count| %>
+        <div class="mb-4">
+          <div class="is-flex is-justify-content-space-between mb-1">
+            <span class="has-text-weight-semibold"><%= range %></span>
+            <span class="has-text-grey"><%= count %> (<%= ((count.to_f / @age_stats[:count]) * 100).round(1) %>%)</span>
+          </div>
+          <progress 
+            class="progress is-primary" 
+            value="<%= count %>" 
+            max="<%= @age_stats[:distribution].values.max %>">
+            <%= ((count.to_f / @age_stats[:distribution].values.max) * 100).round(1) %>%
+          </progress>
+        </div>
+      <% end %>
+    </div>
   </div>
 </div>
