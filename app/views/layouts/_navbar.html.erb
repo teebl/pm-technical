@@ -1,38 +1,37 @@
-<nav class="navbar is-primary" role="navigation" aria-label="main navigation">
-  <div class="navbar-brand">
-    <a class="navbar-item" href="/">
-      <%= current_user.full_name %> (<%= current_user.role %>)
-    </a>
+<% if authenticated? %>
+  <nav class="navbar is-primary" role="navigation" aria-label="main navigation">
+    <div class="navbar-brand">
+      <%= link_to "#{current_user.full_name} (#{current_user.role})", root_path, class: "navbar-item" %>
 
-    <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" data-target="navbarBasic">
-      <span aria-hidden="true"></span>
-      <span aria-hidden="true"></span>
-      <span aria-hidden="true"></span>
-      <span aria-hidden="true"></span>
-    </a>
-  </div>
-
-  <div id="navbarBasic" class="navbar-menu">
-    <div class="navbar-start">
-      <a class="navbar-item" href="/patients">
-        Patients
-      </a>
-
-      <a class="navbar-item" href="/practitioners">
-        Practitioners
-      </a>
-
-      <a class="navbar-item" href="/medications">
-        Medications
+      <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" data-target="navbarBasic">
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
       </a>
     </div>
 
-    <div class="navbar-end">
-      <div class="navbar-item">
-        <div class="buttons">
-          <%= button_to "Log out", session_path, method: :delete, class: "button is-light" if authenticated? %>
+    <div id="navbarBasic" class="navbar-menu">
+      <div class="navbar-start">
+        <% if policy(:patient).index? %>
+          <%= link_to "Patients", patients_path, class: "navbar-item" %>
+        <% end %>
+        <% if policy(:practitioner).index? %>
+          <%= link_to "Practitioners", practitioners_path, class: "navbar-item" %>
+        <% end %>
+        <% if policy(:medication).index? %>
+          <%= link_to "Medications", medications_path, class: "navbar-item" %>
+        <% end %>
+      </div>
+
+      <div class="navbar-end">
+        <div class="navbar-item">
+          <div class="buttons">
+            <%= button_to "Log out", session_path, method: :delete, class: "button is-light" if authenticated? %>
+          </div>
         </div>
       </div>
     </div>
-  </div>
-</nav>
+  </nav>
+
+<% end %>
