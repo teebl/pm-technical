@@ -9,9 +9,15 @@ class ApplicationController < ActionController::Base
 
   rescue_from Pundit::NotAuthorizedError, with: :user_not_authorized
 
+  helper_method :current_user
+
   private
 
   def pundit_user
+    Current.session&.user
+  end
+
+  def current_user
     Current.session&.user
   end
 
