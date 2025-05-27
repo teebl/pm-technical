@@ -3,25 +3,29 @@ class PractitionersController < ApplicationController
 
   # GET /practitioners or /practitioners.json
   def index
-    @practitioners = Practitioner.all
+    @practitioners = policy_scope(Practitioner)
   end
 
   # GET /practitioners/1 or /practitioners/1.json
   def show
+    authorize @practitioner
   end
 
   # GET /practitioners/new
   def new
     @practitioner = Practitioner.new
+    authorize @practitioner
   end
 
   # GET /practitioners/1/edit
   def edit
+    authorize @practitioner
   end
 
   # POST /practitioners or /practitioners.json
   def create
     @practitioner = Practitioner.new(practitioner_params)
+    authorize @practitioner
 
     respond_to do |format|
       if @practitioner.save
@@ -36,6 +40,7 @@ class PractitionersController < ApplicationController
 
   # PATCH/PUT /practitioners/1 or /practitioners/1.json
   def update
+    authorize @practitioner
     respond_to do |format|
       if @practitioner.update(practitioner_params)
         format.html { redirect_to @practitioner, notice: "Practitioner was successfully updated." }
@@ -49,6 +54,7 @@ class PractitionersController < ApplicationController
 
   # DELETE /practitioners/1 or /practitioners/1.json
   def destroy
+    authorize @practitioner
     @practitioner.destroy!
 
     respond_to do |format|
@@ -60,11 +66,11 @@ class PractitionersController < ApplicationController
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_practitioner
-      @practitioner = Practitioner.find(params.expect(:id))
+      @practitioner = Practitioner.find(params.require(:id))
     end
 
     # Only allow a list of trusted parameters through.
     def practitioner_params
-      params.expect(practitioner: [ :user_id, :specialty, :license_number ])
+      params.require(:practitioner).permit(:user_id, :specialty, :license_number)
     end
 end

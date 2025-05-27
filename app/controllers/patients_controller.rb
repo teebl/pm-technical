@@ -3,25 +3,29 @@ class PatientsController < ApplicationController
 
   # GET /patients or /patients.json
   def index
-    @patients = Patient.all
+    @patients = policy_scope(Patient)
   end
 
   # GET /patients/1 or /patients/1.json
   def show
+    authorize @patient
   end
 
   # GET /patients/new
   def new
     @patient = Patient.new
+    authorize @patient
   end
 
   # GET /patients/1/edit
   def edit
+    authorize @patient
   end
 
   # POST /patients or /patients.json
   def create
     @patient = Patient.new(patient_params)
+    authorize @patient
 
     respond_to do |format|
       if @patient.save
@@ -36,6 +40,7 @@ class PatientsController < ApplicationController
 
   # PATCH/PUT /patients/1 or /patients/1.json
   def update
+    authorize @patient
     respond_to do |format|
       if @patient.update(patient_params)
         format.html { redirect_to @patient, notice: "Patient was successfully updated." }
@@ -49,6 +54,7 @@ class PatientsController < ApplicationController
 
   # DELETE /patients/1 or /patients/1.json
   def destroy
+    authorize @patient
     @patient.destroy!
 
     respond_to do |format|
@@ -60,11 +66,11 @@ class PatientsController < ApplicationController
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_patient
-      @patient = Patient.find(params.expect(:id))
+      @patient = Patient.find(params.require(:id))
     end
 
     # Only allow a list of trusted parameters through.
     def patient_params
-      params.expect(patient: [ :date_of_birth, :gender, :phone, :address, :insurance_provider, :policy_number, :user_id ])
+      params.require(:patient).permit(:date_of_birth, :gender, :phone, :address, :insurance_provider, :policy_number, :user_id)
     end
 end
