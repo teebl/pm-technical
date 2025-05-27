@@ -3,17 +3,17 @@
 # Checklist
 
 ## Core Requirements
-- [ ] Patient can...
-  - [ ] View their record
-  - [ ] Update DoB
+- [x] Patient can...
+  - [x] View their record
+  - [x] Update DoB
   - [ ] Update Medications
-- [ ] Practitioner can...
-  - [ ] View patients
-  - [ ] Pull report on patients
-  - [ ] See insights into the patients in aggregate
+- [x] Practitioner can...
+  - [x] View patients
+  - [x] Pull report on patients
+  - [x] See insights into the patients in aggregate
     - 'insights into medication that might be contraindicated for another treatment'
-- [ ] Front end system accessing another system via api and referencing data in a database[^1]
-- [ ] Models your database objects to support API interactions and data retrieval as you
+- [x] Front end system accessing another system via api and referencing data in a database[^1]
+- [x] Models your database objects to support API interactions and data retrieval as you
 see fit.
 
 ## Summary
