@@ -1,16 +1,27 @@
-<p style="color: green"><%= notice %></p>
-
 <% content_for :title, "Practitioners" %>
 
-<h1>Practitioners</h1>
-
-<div id="practitioners">
-  <% @practitioners.each do |practitioner| %>
-    <%= render practitioner %>
-    <p>
-      <%= link_to "Show this practitioner", practitioner %>
-    </p>
+<section class="section">
+  <% if notice %>
+    <div class="notification is-success">
+      <%= notice %>
+    </div>
   <% end %>
-</div>
 
-<%= link_to "New practitioner", new_practitioner_path %>
+  <div class="level">
+    <div class="level-left">
+      <h1 class="title">Practitioners</h1>
+    </div>
+    <div class="level-right">
+      <%= link_to "New Practitioner", new_practitioner_path, class: "button is-primary" %>
+    </div>
+  </div>
+
+  <div id="practitioners" class="mt-5">
+    <% @practitioners.each do |practitioner| %>
+      <%= render practitioner %>
+      <div class="buttons mt-2">
+        <%= link_to "View Practitioner", practitioner, class: "button is-info is-small" %>
+      </div>
+    <% end %>
+  </div>
+</section>

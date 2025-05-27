@@ -1,22 +1,43 @@
-<div id="<%= dom_id practitioner %>">
-  <p>
-    <strong>User:</strong>
-    <%= practitioner.user_id %>
-  </p>
+<div id="<%= dom_id practitioner %>" class="card mb-4">
+  <div class="card-content">
+    <div class="content">
+      <div class="columns is-multiline">
+        <div class="column is-half">
+          <div class="field">
+            <label class="label">Full Name</label>
+            <div class="control">
+              <%= practitioner.full_name %>
+            </div>
+          </div>
+        </div>
 
-  <p>
-    <strong>Name:</strong>
-    <%= practitioner.full_name %>
-  </p>
+        <div class="column is-half">
+          <div class="field">
+            <label class="label">Specialty</label>
+            <div class="control">
+              <%= practitioner.specialty %>
+            </div>
+          </div>
+        </div>
 
-  <p>
-    <strong>Specialty:</strong>
-    <%= practitioner.specialty %>
-  </p>
+        <div class="column is-half">
+          <div class="field">
+            <label class="label">License Number</label>
+            <div class="control">
+              <%= practitioner.license_number %>
+            </div>
+          </div>
+        </div>
 
-  <p>
-    <strong>License number:</strong>
-    <%= practitioner.license_number %>
-  </p>
-
+        <div class="column is-half">
+          <div class="field">
+            <label class="label">User ID</label>
+            <div class="control">
+              <%= practitioner.user_id %>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
