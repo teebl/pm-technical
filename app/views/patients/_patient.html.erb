@@ -1,58 +1,96 @@
-<div id="<%= dom_id patient %>">
-  <p>
-    <strong>Full name:</strong>
-    <%= patient.full_name %>
-  </p>
+<div id="<%= dom_id patient %>" class="card mb-4">
+  <div class="card-content">
+    <div class="content">
+      <div class="columns is-multiline">
+        <div class="column is-half">
+          <div class="field">
+            <label class="label">Full Name</label>
+            <div class="control">
+              <%= patient.full_name %>
+            </div>
+          </div>
+        </div>
 
-  <p>
-    <strong>Date of birth:</strong>
-    <%= patient.date_of_birth %>
-  </p>
+        <div class="column is-half">
+          <div class="field">
+            <label class="label">Date of Birth</label>
+            <div class="control">
+              <%= patient.date_of_birth %>
+            </div>
+          </div>
+        </div>
 
-  <p>
-    <strong>Gender:</strong>
-    <%= patient.gender %>
-  </p>
+        <div class="column is-half">
+          <div class="field">
+            <label class="label">Gender</label>
+            <div class="control">
+              <%= patient.gender %>
+            </div>
+          </div>
+        </div>
 
-  <p>
-    <strong>Phone:</strong>
-    <%= patient.phone %>
-  </p>
+        <div class="column is-half">
+          <div class="field">
+            <label class="label">Phone</label>
+            <div class="control">
+              <%= patient.phone %>
+            </div>
+          </div>
+        </div>
 
-  <p>
-    <strong>Address:</strong>
-    <%= patient.address %>
-  </p>
+        <div class="column is-full">
+          <div class="field">
+            <label class="label">Address</label>
+            <div class="control">
+              <%= patient.address %>
+            </div>
+          </div>
+        </div>
 
-  <p>
-    <strong>Insurance provider:</strong>
-    <%= patient.insurance_provider %>
-  </p>
+        <div class="column is-half">
+          <div class="field">
+            <label class="label">Insurance Provider</label>
+            <div class="control">
+              <%= patient.insurance_provider %>
+            </div>
+          </div>
+        </div>
 
-  <p>
-    <strong>Policy number:</strong>
-    <%= patient.policy_number %>
-  </p>
+        <div class="column is-half">
+          <div class="field">
+            <label class="label">Policy Number</label>
+            <div class="control">
+              <%= patient.policy_number %>
+            </div>
+          </div>
+        </div>
 
-  <p>
-    <strong>User:</strong>
-    <%= patient.user_id %>
-  </p>
+        <% if patient.practitioner %>
+          <div class="column is-full">
+            <div class="field">
+              <label class="label">Practitioner</label>
+              <div class="control">
+                <%= patient.practitioner.full_name %> (<%= patient.practitioner.specialty %>)
+              </div>
+            </div>
+          </div>
+        <% end %>
 
-  <% if patient.practitioner %>
-    <p>
-      <strong>Practitioner:</strong>
-      <%# this line motivated me to enforce strict load and preload. %>
-      <%= patient.practitioner.full_name %> (<%= patient.practitioner.specialty %>)
-    </p>
-  <% end %>
-
-  <% if patient.medications.any? %>
-    <p><strong>Medications:</strong></p>
-    <ul>
-      <% patient.medications.each do |med| %>
-        <li><%= med.name %> - <%= med.dosage %> (<%= med.frequency %>)</li>
-      <% end %>
-    </ul>
-  <% end %>
+        <% if patient.medications.any? %>
+          <div class="column is-full">
+            <div class="field">
+              <label class="label">Medications</label>
+              <div class="content">
+                <ul>
+                  <% patient.medications.each do |med| %>
+                    <li><%= med.name %> - <%= med.dosage %> (<%= med.frequency %>)</li>
+                  <% end %>
+                </ul>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
 </div>
